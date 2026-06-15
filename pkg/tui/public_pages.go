@@ -26,13 +26,11 @@ func newPublicPagesView(app *App) *PublicPagesView {
 		SetBorders(false).
 		SetSelectable(true, false).
 		SetFixed(1, 0).
-		SetSelectedStyle(tcell.StyleDefault.
-			Background(tcell.ColorNavy).
-			Foreground(tcell.ColorWhite))
+		SetSelectedStyle(skinSelectedStyle())
 	v.table.SetBorder(true)
 	v.table.SetTitle(" Status Pages ")
 	v.table.SetTitleAlign(tview.AlignCenter)
-	v.table.SetBackgroundColor(tcell.ColorBlack)
+	v.table.SetBackgroundColor(skinBodyBg())
 	v.table.SetInputCapture(v.onKey)
 
 	v.describe = newPublicPageDescribeView(app)
@@ -85,7 +83,7 @@ func (v *PublicPagesView) render() {
 
 	for i, h := range []string{"UUID", "NAME", "SLUG", "IMPACT", "TEAM"} {
 		v.table.SetCell(0, i, tview.NewTableCell(h).
-			SetTextColor(tcell.ColorYellow).
+			SetTextColor(skinHeaderColor()).
 			SetAttributes(tcell.AttrBold).
 			SetSelectable(false).
 			SetExpansion(1))
@@ -93,11 +91,11 @@ func (v *PublicPagesView) render() {
 
 	for i, p := range v.displayed {
 		row := i + 1
-		v.table.SetCell(row, 0, tview.NewTableCell(shortUUID(p.UUID)).SetTextColor(tcell.ColorGray))
-		v.table.SetCell(row, 1, tview.NewTableCell(p.Name).SetTextColor(tcell.ColorWhite).SetExpansion(3))
+		v.table.SetCell(row, 0, tview.NewTableCell(shortUUID(p.UUID)).SetTextColor(skinDimColor()))
+		v.table.SetCell(row, 1, tview.NewTableCell(p.Name).SetTextColor(skinBodyFg()).SetExpansion(3))
 		v.table.SetCell(row, 2, tview.NewTableCell(p.Slug).SetTextColor(tcell.ColorCornflowerBlue).SetExpansion(2))
 		v.table.SetCell(row, 3, tview.NewTableCell(string(p.Impact)).SetTextColor(impactColor(p.Impact)).SetExpansion(2))
-		v.table.SetCell(row, 4, tview.NewTableCell(p.TeamSlug).SetTextColor(tcell.ColorGray).SetExpansion(2))
+		v.table.SetCell(row, 4, tview.NewTableCell(p.TeamSlug).SetTextColor(skinDimColor()).SetExpansion(2))
 	}
 
 	if len(v.displayed) > 0 {

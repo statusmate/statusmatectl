@@ -8,7 +8,7 @@ import (
 )
 
 const (
-	navTabsWidth      = 20
+	navTabsWidth = 20
 )
 
 // NavTabs is the navigation panel showing view shortcuts in two columns.
@@ -38,13 +38,13 @@ func (n *NavTabs) render() {
 	n.Clear()
 	for row, item := range items {
 		keyCell := tview.NewTableCell(fmt.Sprintf("<%s>", item.key)).
-			SetTextColor(tcell.ColorBlue)
+			SetTextColor(skinMenuKey())
 
 		nameCell := tview.NewTableCell(" " + item.label).SetExpansion(1)
 		if n.app.current == item.view {
-			nameCell.SetTextColor(tcell.ColorYellow).SetAttributes(tcell.AttrBold)
+			nameCell.SetTextColor(skinActiveColor()).SetAttributes(tcell.AttrBold)
 		} else {
-			nameCell.SetTextColor(tcell.ColorGray)
+			nameCell.SetTextColor(skinMenuFg())
 		}
 
 		n.SetCell(row, 0, keyCell)

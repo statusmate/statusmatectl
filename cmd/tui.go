@@ -32,7 +32,7 @@ func rootRunTUI(cmd *cobra.Command, _ []string) error {
 	if err != nil {
 		return err
 	}
-	return tui.NewApp(client, sp, RootCmd.Version).Run()
+	return tui.NewApp(client, sp, RootCmd.Version, resolveSkin(cmd, client)).Run()
 }
 
 func runTUI(cmd *cobra.Command, _ []string) error {
@@ -44,7 +44,19 @@ func runTUI(cmd *cobra.Command, _ []string) error {
 	if err != nil {
 		return err
 	}
-	return tui.NewApp(client, sp, RootCmd.Version).Run()
+	return tui.NewApp(client, sp, RootCmd.Version, resolveSkin(cmd, client)).Run()
+}
+
+// resolveSkin selects the TUI skin name: the --skin flag (or ST4_SKIN env)
+// takes precedence, then the persisted authrc skin, then none (built-in theme).
+func resolveSkin(cmd *cobra.Command, client *api.Client) string {
+	if name, _ := cmd.Flags().GetString("skin"); name != "" {
+		return name
+	}
+	if client.AuthRC != nil && client.AuthRC.Skin != "" {
+		return client.AuthRC.Skin
+	}
+	return ""
 }
 
 // loadStatusPageForTUI resolves the status page for the TUI without requiring

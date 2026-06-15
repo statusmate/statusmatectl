@@ -25,7 +25,7 @@ func newComponentLogView(app *App) *ComponentLogView {
 		SetScrollable(true).
 		SetWrap(false)
 
-	d.text.SetBackgroundColor(tcell.ColorBlack)
+	d.text.SetBackgroundColor(skinBodyBg())
 	d.text.SetInputCapture(func(ev *tcell.EventKey) *tcell.EventKey {
 		if ev.Key() == tcell.KeyEscape {
 			app.popPage()
@@ -39,7 +39,7 @@ func newComponentLogView(app *App) *ComponentLogView {
 	d.flex.SetBorder(true)
 	d.flex.SetTitle(" Component Log ")
 	d.flex.SetTitleAlign(tview.AlignCenter)
-	d.flex.SetBackgroundColor(tcell.ColorBlack)
+	d.flex.SetBackgroundColor(skinBodyBg())
 
 	app.pages.AddPage(viewCompLog, d.flex, true, false)
 	return d

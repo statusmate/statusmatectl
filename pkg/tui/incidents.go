@@ -31,27 +31,17 @@ func newIncidentsView(app *App) *IncidentsView {
 		SetBorders(false).
 		SetSelectable(true, false).
 		SetFixed(1, 0).
-		SetSelectedStyle(tcell.StyleDefault.
-			Background(tcell.ColorNavy).
-			Foreground(tcell.ColorWhite))
+		SetSelectedStyle(skinSelectedStyle())
 	v.table.SetBorder(true)
-	v.table.SetBackgroundColor(tcell.ColorBlack)
+	v.table.SetBackgroundColor(skinBodyBg())
 	v.table.SetTitle(" Incidents ")
 	v.table.SetTitleAlign(tview.AlignCenter)
 	v.table.SetInputCapture(v.onKey)
 	v.table.SetSelectionChangedFunc(func(row, _ int) {
 		idx := row - 1
-		if idx >= 0 && idx < len(v.displayed) && v.displayed[idx].Status != api.IncidentStatusResolved {
-			v.table.SetSelectedStyle(tcell.StyleDefault.
-				Background(tcell.NewRGBColor(160, 0, 0)).
-				Foreground(tcell.ColorWhite))
-		} else {
-			v.table.SetSelectedStyle(tcell.StyleDefault.
-				Background(tcell.ColorNavy).
-				Foreground(tcell.ColorWhite))
-		}
+		unresolved := idx >= 0 && idx < len(v.displayed) && v.displayed[idx].Status != api.IncidentStatusResolved
+		v.table.SetSelectedStyle(skinIncidentCursorStyle(unresolved))
 	})
-
 
 	v.deleteModal = tview.NewModal().
 		SetText("Delete this incident?").
@@ -130,7 +120,7 @@ func (v *IncidentsView) render() {
 
 	for i, h := range []string{"UUID", "TITLE", "STATUS", "CREATED"} {
 		v.table.SetCell(0, i, tview.NewTableCell(h).
-			SetTextColor(tcell.ColorYellow).
+			SetTextColor(skinHeaderColor()).
 			SetAttributes(tcell.AttrBold).
 			SetSelectable(false).
 			SetExpansion(1))
@@ -143,13 +133,13 @@ func (v *IncidentsView) render() {
 			uuid = shortUUID(*inc.UUID)
 		}
 		unresolved := inc.Status != api.IncidentStatusResolved
-		rowColor := tcell.ColorGray
-		titleColor := tcell.ColorWhite
-		bg := tcell.ColorBlack
+		rowColor := skinMenuFg()
+		titleColor := skinBodyFg()
+		bg := skinBodyBg()
 		if unresolved {
-			rowColor = tcell.ColorRed
-			titleColor = tcell.ColorRed
-			bg = tcell.NewRGBColor(60, 0, 0)
+			rowColor = skin.Status.UnresolvedFg.Color()
+			titleColor = skin.Status.UnresolvedFg.Color()
+			bg = skin.Status.UnresolvedBg.Color()
 		}
 		v.table.SetCell(row, 0, tview.NewTableCell(uuid).SetTextColor(rowColor).SetBackgroundColor(bg))
 		v.table.SetCell(row, 1, tview.NewTableCell(inc.Title).SetTextColor(titleColor).SetExpansion(3).SetBackgroundColor(bg))

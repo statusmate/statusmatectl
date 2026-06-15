@@ -24,7 +24,7 @@ func newTemplateDescribeView(app *App) *TemplateDescribeView {
 		SetWrap(false).
 		SetWordWrap(true)
 
-	d.text.SetBackgroundColor(tcell.ColorBlack)
+	d.text.SetBackgroundColor(skinBodyBg())
 	d.text.SetInputCapture(func(ev *tcell.EventKey) *tcell.EventKey {
 		if ev.Key() == tcell.KeyEscape {
 			app.popPage()
@@ -38,7 +38,7 @@ func newTemplateDescribeView(app *App) *TemplateDescribeView {
 	d.flex.SetBorder(true)
 	d.flex.SetTitle(" Template Describe ")
 	d.flex.SetTitleAlign(tview.AlignCenter)
-	d.flex.SetBackgroundColor(tcell.ColorBlack)
+	d.flex.SetBackgroundColor(skinBodyBg())
 
 	app.pages.AddPage(viewTmplDescribe, d.flex, true, false)
 	return d

@@ -140,22 +140,22 @@ func (p *PageActions) setPageAction(row int, key, label string) {
 	keyCol, labelCol := col*2, col*2+1
 
 	p.SetCell(r, keyCol, tview.NewTableCell(fmt.Sprintf("<%s>", key)).
-		SetTextColor(tcell.ColorBlue).SetSelectable(false))
-	p.SetCell(r, labelCol, tview.NewTableCell(" "+label).SetTextColor(tcell.ColorGray).SetSelectable(false))
+		SetTextColor(skinMenuKey()).SetSelectable(false))
+	p.SetCell(r, labelCol, tview.NewTableCell(" "+label).SetTextColor(skinMenuFg()).SetSelectable(false))
 }
 
 // setPresetCell renders a log time-preset key+label.
 // col*2 and col*2+1 are used so two presets fit per row.
 func (p *PageActions) setPresetCell(row, colBase int, key, label string, active bool) {
 	p.SetCell(row, colBase, tview.NewTableCell(fmt.Sprintf("<%s>", key)).
-		SetTextColor(tcell.ColorMediumPurple).SetSelectable(false))
+		SetTextColor(skin.App.Frame.Status.ModifyColor.Color()).SetSelectable(false))
 
 	labelText := " " + label + "  "
 	lc := tview.NewTableCell(labelText).SetSelectable(false)
 	if active {
-		lc.SetTextColor(tcell.ColorYellow).SetAttributes(tcell.AttrBold)
+		lc.SetTextColor(skinActiveColor()).SetAttributes(tcell.AttrBold)
 	} else {
-		lc.SetTextColor(tcell.ColorWhite)
+		lc.SetTextColor(skinBodyFg())
 	}
 	p.SetCell(row, colBase+1, lc)
 }
@@ -184,11 +184,11 @@ func (p *PageActions) handleKey(ev *tcell.EventKey) *tcell.EventKey {
 // setGlobalRow renders two global shortcuts side-by-side on the given row.
 func (p *PageActions) setGlobalRow(row int, key1, label1, key2, label2 string) {
 	p.SetCell(row, 0, tview.NewTableCell(fmt.Sprintf("<%s>", key1)).
-		SetTextColor(tcell.ColorYellow).SetSelectable(false))
+		SetTextColor(skinActiveColor()).SetSelectable(false))
 	p.SetCell(row, 1, tview.NewTableCell(" "+label1+"  ").
-		SetTextColor(tcell.ColorWhite).SetSelectable(false))
+		SetTextColor(skinBodyFg()).SetSelectable(false))
 	p.SetCell(row, 2, tview.NewTableCell(fmt.Sprintf("<%s>", key2)).
-		SetTextColor(tcell.ColorYellow).SetSelectable(false))
+		SetTextColor(skinActiveColor()).SetSelectable(false))
 	p.SetCell(row, 3, tview.NewTableCell(" "+label2).
-		SetExpansion(1).SetTextColor(tcell.ColorWhite).SetSelectable(false))
+		SetExpansion(1).SetTextColor(skinBodyFg()).SetSelectable(false))
 }

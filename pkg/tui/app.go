@@ -23,6 +23,7 @@ const (
 	viewPubPageDescribe = "pubPageDescribe"
 	viewServerDescribe  = "serverDescribe"
 	viewSubDescribe     = "subDescribe"
+	viewSkins           = "skins"
 )
 
 // App is the main TUI application.
@@ -48,26 +49,47 @@ type App struct {
 	publicPages  *PublicPagesView
 	subscribers  *SubscribersView
 	logs         *RequestLogView
+	skins        *SkinsView
 	splash       *SplashView
 	user         *api.User
 	prompt       *CommandPrompt
 	breadcrumbs  *BreadcrumbsView
+	styles       *Styles
+	skinName     string
 }
 
-// NewApp creates and initializes the TUI application.
-func NewApp(client *api.Client, statusPage *api.StatusPage, version string) *App {
+// NewApp creates and initializes the TUI application. skinName selects a skin
+// file in ~/.st4/skins/<skinName>.yaml; an empty name uses the built-in theme.
+func NewApp(client *api.Client, statusPage *api.StatusPage, version, skinName string) *App {
 	a := &App{
 		tv:         tview.NewApplication(),
-		pages:      newPages(),
 		client:     client,
 		statusPage: statusPage,
 		version:    version,
 	}
+	a.loadSkin(skinName)
 	a.build()
 	return a
 }
 
-func (a *App) build() {
+// loadSkin resolves and installs the active skin. It must run before any view
+// is constructed so the global tview Theme is in place. Failures fall back to
+// the built-in defaults.
+func (a *App) loadSkin(name string) {
+	s := resolveSkin(name)
+	a.styles = s
+	a.skinName = name
+	skin = s
+	s.apply()
+}
+
+// buildViews constructs every view, the layout and the root primitive from the
+// active skin. It is called on startup and again by rebuild when the skin
+// changes (box-based primitives snapshot their colors at construction, so a new
+// skin requires fresh views).
+func (a *App) buildViews() {
+	a.pages = newPages()
+
 	a.srvInfo = newServerInfo(a)
 	a.pageSwitcher = newPageSwitcher(a)
 	a.navTabs = newNavTabs(a)
@@ -83,6 +105,7 @@ func (a *App) build() {
 	a.publicPages = newPublicPagesView(a)
 	a.subscribers = newSubscribersView(a)
 	a.logs = newRequestLogView(a)
+	a.skins = newSkinsView(a)
 	a.splash = newSplashView(a)
 	a.prompt = newCommandPrompt(a)
 
@@ -95,6 +118,7 @@ func (a *App) build() {
 	a.pages.AddPage(viewPublicPages, a.publicPages.root(), true, false)
 	a.pages.AddPage(viewSubscribers, a.subscribers.root(), true, false)
 	a.pages.AddPage(viewRequestLogs, a.logs.root(), true, false)
+	a.pages.AddPage(viewSkins, a.skins.root(), true, false)
 
 	a.pages.addListener(a.breadcrumbs)
 
@@ -107,6 +131,10 @@ func (a *App) build() {
 
 	a.tv.SetRoot(a.layout, true)
 	a.tv.SetInputCapture(a.onGlobalKey)
+}
+
+func (a *App) build() {
+	a.buildViews()
 	a.splash.show()
 
 	go func() {
@@ -170,7 +198,7 @@ func (a *App) setCurrentPage(p *api.StatusPage) {
 	a.recordPageVisit(cp.Slug)
 	a.renderHeader()
 
-	if (a.current != viewPublicPages) {
+	if a.current != viewPublicPages {
 		a.refreshCurrent()
 	}
 }
@@ -193,7 +221,7 @@ func (a *App) onGlobalKey(ev *tcell.EventKey) *tcell.EventKey {
 
 	name, _ := a.pages.GetFrontPage()
 	switch name {
-	case viewIncidents, viewComponents, viewMaintenance, viewTeam, viewServers, viewTemplates, viewPublicPages, viewSubscribers, viewRequestLogs:
+	case viewIncidents, viewComponents, viewMaintenance, viewTeam, viewServers, viewTemplates, viewPublicPages, viewSubscribers, viewRequestLogs, viewSkins:
 	default:
 		return ev
 	}
@@ -262,6 +290,8 @@ func (a *App) currentSearch() (func(string), func()) {
 		return a.subscribers.filter, a.subscribers.clearFilter
 	case viewRequestLogs:
 		return a.logs.filter, a.logs.clearFilter
+	case viewSkins:
+		return a.skins.filter, a.skins.clearFilter
 	}
 	return func(string) {}, func() {}
 }
@@ -274,6 +304,42 @@ func (a *App) switchTo(name string) {
 	a.pages.Reset(name)
 	a.renderHeader()
 	a.refreshCurrent()
+}
+
+// applySkin persists name as the active skin and re-skins the running session.
+func (a *App) applySkin(name string) {
+	if name == a.skinName {
+		return
+	}
+	if a.client != nil && a.client.AuthRC != nil {
+		a.client.AuthRC.Skin = name
+		_ = api.SaveAuthRC(a.client.BaseURL, a.client.AuthRC)
+	}
+	a.rebuild(name)
+}
+
+// rebuild reconstructs all views under the given skin while preserving session
+// state (logged-in user, loaded status pages, current view). Required because
+// tview primitives snapshot their colors at construction time.
+func (a *App) rebuild(name string) {
+	a.logs.stopTailing()
+
+	prevUser := a.user
+	prevPages := a.pageSwitcher.pages
+	prevCurrent := a.current
+	if prevCurrent == "" || prevCurrent == viewSkins {
+		prevCurrent = viewIncidents
+	}
+
+	a.loadSkin(name)
+	a.buildViews()
+
+	a.user = prevUser
+	if len(prevPages) > 0 {
+		a.pageSwitcher.setPages(prevPages)
+	}
+	a.switchTo(prevCurrent)
+	a.tv.SetFocus(a.pages)
 }
 
 func (a *App) pushPage(name string) {
@@ -304,6 +370,8 @@ func (a *App) refreshCurrent() {
 		a.subscribers.refresh()
 	case viewRequestLogs:
 		a.logs.refresh()
+	case viewSkins:
+		a.skins.refresh()
 	}
 }
 

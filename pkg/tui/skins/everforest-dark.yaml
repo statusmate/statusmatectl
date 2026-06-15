@@ -1,0 +1,107 @@
+# -----------------------------------------------------------------------------
+# Everforest Dark skin (https://github.com/sainnhe/everforest), adapted from k9s.
+# -----------------------------------------------------------------------------
+
+# Styles...
+foreground: &foreground "#d3c6aa"
+background: &background "#2d353b"
+current_line: &current_line "#343f44"
+selection: &selection "#475258"
+comment: &comment "#859289"
+aqua: &aqua "#83c092"
+green: &green "#a7c080"
+orange: &orange "#e69875"
+yellow: &yellow "#dbbc7f"
+blue: &blue "#7fbbb3"
+pink: &pink "#d699b6"
+red: &red "#e67e80"
+
+# Skin...
+app:
+  body:
+    fgColor: *foreground
+    bgColor: *background
+    logoColor: *green
+  prompt:
+    fgColor: *foreground
+    bgColor: *background
+    suggestColor: *aqua
+  info:
+    fgColor: *aqua
+    sectionColor: *yellow
+  dialog:
+    fgColor: *foreground
+    bgColor: *background
+    buttonFgColor: *foreground
+    buttonBgColor: *green
+    buttonFocusFgColor: *background
+    buttonFocusBgColor: *yellow
+    labelFgColor: *yellow
+    fieldFgColor: *foreground
+  frame:
+    border:
+      fgColor: *selection
+      focusColor: *aqua
+    menu:
+      fgColor: *foreground
+      keyColor: *blue
+      numKeyColor: *pink
+    crumbs:
+      fgColor: *background
+      bgColor: *selection
+      activeColor: *yellow
+    status:
+      newColor: *aqua
+      modifyColor: *pink
+      addColor: *green
+      errorColor: *red
+      highlightColor: *orange
+      killColor: *comment
+      completedColor: *comment
+    title:
+      fgColor: *foreground
+      bgColor: *current_line
+      highlightColor: *yellow
+      counterColor: *aqua
+      filterColor: *green
+  views:
+    table:
+      fgColor: *foreground
+      bgColor: *background
+      cursorFgColor: *background
+      cursorBgColor: *selection
+      header:
+        fgColor: *yellow
+        bgColor: *background
+        sorterColor: *aqua
+    yaml:
+      keyColor: *blue
+      colonColor: *foreground
+      valueColor: *foreground
+    logs:
+      fgColor: *foreground
+      bgColor: *background
+
+# Statusmate-specific semantic colors (not part of the k9s schema).
+status:
+  operational: *green
+  degraded: *yellow
+  partial: *orange
+  major: *red
+  maintenance: *blue
+  resolved: *green
+  monitoring: *yellow
+  identified: *orange
+  investigation: *red
+  notStarted: *comment
+  completed: *green
+  inProgress: *yellow
+  unresolvedFg: *red
+  unresolvedBg: "#3a2f2e"
+  unresolvedCursorBg: "#583836"
+impact:
+  operational: *green
+  degraded: *yellow
+  partial: *orange
+  major: *red
+  maintenance: *blue

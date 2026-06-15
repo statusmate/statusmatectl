@@ -31,14 +31,12 @@ func newServersView(app *App) *ServersView {
 		SetBorders(false).
 		SetSelectable(true, false).
 		SetFixed(1, 0).
-		SetSelectedStyle(tcell.StyleDefault.
-			Background(tcell.ColorNavy).
-			Foreground(tcell.ColorWhite))
+		SetSelectedStyle(skinSelectedStyle())
 	v.table.SetBorder(true)
 	v.table.SetTitle(" Servers ")
 	v.table.SetTitleAlign(tview.AlignCenter)
 	v.table.SetInputCapture(v.onKey)
-	v.table.SetBackgroundColor(tcell.ColorBlack)
+	v.table.SetBackgroundColor(skinBodyBg())
 
 	v.describe = newServerDescribeView(app)
 
@@ -98,7 +96,7 @@ func (v *ServersView) render() {
 
 	for i, h := range []string{"SERVER", "TOKEN", "DEFAULT PAGE", "STATUS"} {
 		v.table.SetCell(0, i, tview.NewTableCell(h).
-			SetTextColor(tcell.ColorYellow).
+			SetTextColor(skinHeaderColor()).
 			SetAttributes(tcell.AttrBold).
 			SetSelectable(false).
 			SetExpansion(1))
@@ -131,7 +129,7 @@ func (v *ServersView) render() {
 		}
 
 		v.table.SetCell(row, 0, tview.NewTableCell(s.domain).SetTextColor(domainColor).SetExpansion(3))
-		v.table.SetCell(row, 1, tview.NewTableCell(token).SetTextColor(tcell.ColorGray).SetExpansion(2))
+		v.table.SetCell(row, 1, tview.NewTableCell(token).SetTextColor(skinDimColor()).SetExpansion(2))
 		v.table.SetCell(row, 2, tview.NewTableCell(defaultPage).SetTextColor(tcell.ColorAqua).SetExpansion(2))
 		v.table.SetCell(row, 3, tview.NewTableCell(statusText).SetTextColor(statusColor))
 	}
@@ -156,10 +154,10 @@ func (v *ServersView) onKey(ev *tcell.EventKey) *tcell.EventKey {
 		}
 		return nil
 	}
-	if (ev.Key() == 'l') {
+	if ev.Key() == 'l' {
 		if s := v.selected(); s != nil && !s.current {
 			v.app.switchServer(s.domain)
-			v.app.switchTo(viewRequestLogs);
+			v.app.switchTo(viewRequestLogs)
 		}
 		return nil
 	}

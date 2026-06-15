@@ -15,12 +15,13 @@ const (
 )
 
 type AuthRC struct {
-	API                string         `json:"api"`
-	Token              string         `json:"token"`
-	DefaultStatusPage  string         `json:"default_status_page"`
-	DefaultReleasePage string         `json:"default_release_page"`
-	DefaultTeam        int            `json:"default_team,omitempty"`
-	RecentPages        []string       `json:"recent_pages,omitempty"` // status-page slugs, oldest first, newest last, max maxRecentPages
+	API                string   `json:"api"`
+	Token              string   `json:"token"`
+	DefaultStatusPage  string   `json:"default_status_page"`
+	DefaultReleasePage string   `json:"default_release_page"`
+	DefaultTeam        int      `json:"default_team,omitempty"`
+	RecentPages        []string `json:"recent_pages,omitempty"` // status-page slugs, oldest first, newest last, max maxRecentPages
+	Skin               string   `json:"skin,omitempty"`         // TUI skin name (~/.st4/skins/<name>.yaml or built-in)
 }
 
 const maxRecentPages = 5

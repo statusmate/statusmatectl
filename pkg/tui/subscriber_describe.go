@@ -21,7 +21,7 @@ func newSubscriberDescribeView(app *App) *SubscriberDescribeView {
 	d.detail.SetBorder(true)
 	d.detail.SetTitle(" Subscriber Detail ")
 	d.detail.SetTitleAlign(tview.AlignCenter)
-	d.detail.SetBackgroundColor(tcell.ColorBlack)
+	d.detail.SetBackgroundColor(skinBodyBg())
 	d.detail.SetInputCapture(func(ev *tcell.EventKey) *tcell.EventKey {
 		if ev.Key() == tcell.KeyEscape {
 			app.popPage()

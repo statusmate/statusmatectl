@@ -27,6 +27,7 @@ var commandList = []string{
 	"pages",
 	"subscribers",
 	"server",
+	"skins",
 	"quit",
 }
 
@@ -53,7 +54,7 @@ func newCommandPrompt(app *App) *CommandPrompt {
 	p.SetDynamicColors(true)
 	p.SetBorderPadding(0, 0, 1, 1)
 	p.SetInputCapture(p.onKey)
-	p.SetBackgroundColor(tcell.ColorBlack)
+	p.SetBackgroundColor(skin.App.Prompt.BgColor.Color())
 	return p
 }
 
@@ -62,7 +63,7 @@ func (p *CommandPrompt) ActivateCommand() {
 	p.mode = PromptModeCommand
 	p.onFilter = nil
 	p.onClear = nil
-	p.open(tcell.ColorWhite)
+	p.open(skin.App.Frame.Border.FgColor.Color())
 }
 
 // ActivateSearch opens the prompt in search (filter) mode.
@@ -70,7 +71,7 @@ func (p *CommandPrompt) ActivateSearch(onFilter func(string), onClear func()) {
 	p.mode = PromptModeSearch
 	p.onFilter = onFilter
 	p.onClear = onClear
-	p.open(tcell.ColorCornflowerBlue)
+	p.open(skin.App.Frame.Border.FocusColor.Color())
 }
 
 func (p *CommandPrompt) open(borderColor tcell.Color) {
@@ -217,28 +218,32 @@ func (p *CommandPrompt) updateSuggestions() {
 func (p *CommandPrompt) draw() {
 	p.Clear()
 
+	glyph := colorTag(skinActiveColor()) // prompt glyph reuses the highlight color
+	fg := skin.App.Prompt.FgColor.tag()
+	suggest := skin.App.Prompt.SuggestColor.tag()
+	search := skin.App.Frame.Border.FocusColor.tag()
+
 	switch p.mode {
 	case PromptModeCommand:
 		if p.suggest != "" {
 			_, _ = fmt.Fprintf(
 				p,
-				"[yellow::b]>[white::-] %s[gray::]%s[-:-:-]",
-				p.text,
-				p.suggest,
+				"[%s::b]>[%s::-] %s[%s::]%s[-:-:-]",
+				glyph, fg, p.text, suggest, p.suggest,
 			)
 		} else {
 			_, _ = fmt.Fprintf(
 				p,
-				"[yellow::b]>[white::-] %s",
-				p.text,
+				"[%s::b]>[%s::-] %s",
+				glyph, fg, p.text,
 			)
 		}
 
 	case PromptModeSearch:
 		_, _ = fmt.Fprintf(
 			p,
-			"[cornflowerblue::b]/[white::-] %s",
-			p.text,
+			"[%s::b]/[%s::-] %s",
+			search, fg, p.text,
 		)
 	}
 }
@@ -275,6 +280,8 @@ func (p *CommandPrompt) execute() {
 		p.app.switchTo(viewSubscribers)
 	case "server":
 		p.app.switchTo(viewServers)
+	case "skins":
+		p.app.switchTo(viewSkins)
 	case "quit":
 		p.app.Quit()
 	}

@@ -25,14 +25,12 @@ func newTeamView(app *App) *TeamView {
 		SetBorders(false).
 		SetSelectable(true, false).
 		SetFixed(1, 0).
-		SetSelectedStyle(tcell.StyleDefault.
-			Background(tcell.ColorNavy).
-			Foreground(tcell.ColorWhite))
+		SetSelectedStyle(skinSelectedStyle())
 
 	v.table.SetBorder(true)
 	v.table.SetTitle(" Team ")
 	v.table.SetTitleAlign(tview.AlignCenter)
-	v.table.SetBackgroundColor(tcell.ColorBlack)
+	v.table.SetBackgroundColor(skinBodyBg())
 
 	return v
 }
@@ -83,7 +81,7 @@ func (v *TeamView) render() {
 
 	for i, h := range []string{"UUID", "ROLE", "USERNAME", "EMAIL", "ACTIVE"} {
 		v.table.SetCell(0, i, tview.NewTableCell(h).
-			SetTextColor(tcell.ColorYellow).
+			SetTextColor(skinHeaderColor()).
 			SetAttributes(tcell.AttrBold).
 			SetSelectable(false).
 			SetExpansion(1))
@@ -95,11 +93,11 @@ func (v *TeamView) render() {
 		if !u.IsActive {
 			active = "no"
 		}
-		v.table.SetCell(row, 0, tview.NewTableCell(shortUUID(u.UUID)).SetTextColor(tcell.ColorGray))
+		v.table.SetCell(row, 0, tview.NewTableCell(shortUUID(u.UUID)).SetTextColor(skinDimColor()))
 		v.table.SetCell(row, 1, tview.NewTableCell(u.Role).SetTextColor(tcell.ColorAqua).SetExpansion(1))
-		v.table.SetCell(row, 2, tview.NewTableCell(u.User.Username).SetTextColor(tcell.ColorWhite).SetExpansion(2))
-		v.table.SetCell(row, 3, tview.NewTableCell(u.User.Email).SetTextColor(tcell.ColorGray).SetExpansion(3))
-		v.table.SetCell(row, 4, tview.NewTableCell(active).SetTextColor(tcell.ColorGray))
+		v.table.SetCell(row, 2, tview.NewTableCell(u.User.Username).SetTextColor(skinBodyFg()).SetExpansion(2))
+		v.table.SetCell(row, 3, tview.NewTableCell(u.User.Email).SetTextColor(skinDimColor()).SetExpansion(3))
+		v.table.SetCell(row, 4, tview.NewTableCell(active).SetTextColor(skinDimColor()))
 	}
 
 	if len(v.displayed) > 0 {

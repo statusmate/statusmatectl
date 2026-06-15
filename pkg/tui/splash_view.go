@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"fmt"
 	"time"
 
 	"github.com/derailed/tcell/v2"
@@ -22,7 +23,7 @@ func newSplashView(app *App) *SplashView {
 		SetTextAlign(tview.AlignCenter).
 		SetScrollable(true).
 		SetWrap(false)
-	s.text.SetBackgroundColor(tcell.ColorBlack)
+	s.text.SetBackgroundColor(skinBodyBg())
 	s.text.SetInputCapture(func(ev *tcell.EventKey) *tcell.EventKey {
 		app.dismiss()
 		return nil
@@ -46,27 +47,31 @@ func (s *SplashView) show() {
 }
 
 func splashContent() string {
-	return `
+	w := skin.App.Body.FgColor.tag()         // frame/text
+	logo := skin.App.Body.LogoColor.tag()    // banner
+	dim := skin.App.Frame.Menu.FgColor.tag() // hint text
+	hi := skin.App.Frame.Title.HighlightColor.tag()
+	return fmt.Sprintf(`
 
 
-[white::]  ____________________________________
+[%[1]s::]  ____________________________________
  /                                    \
- |   [cyan::b]  ___ _        _                  [-:-:-][white::]  |
- |   [cyan::b] / __| |_ __ _| |_ _  _ ___       [-:-:-][white::]  |
- |   [cyan::b] \__ \  _/ _  |  _| || (_-<       [-:-:-][white::]  |
- |   [cyan::b] |___/\__\__,_|\__|\_,_/__/       [-:-:-][white::]  |
- |   [cyan::b]        _ __  __ _  __ _| |_ ___  [-:-:-][white::]  |
- |   [cyan::b]       | '  \/ _  |/ _  |  _/ -_) [-:-:-][white::]  |
- |   [cyan::b]       |_|_|_\__,_|\__,_|\__\___| [-:-:-][white::]  |
+ |   [%[2]s::b]  ___ _        _                  [-:-:-][%[1]s::]  |
+ |   [%[2]s::b] / __| |_ __ _| |_ _  _ ___       [-:-:-][%[1]s::]  |
+ |   [%[2]s::b] \__ \  _/ _  |  _| || (_-<       [-:-:-][%[1]s::]  |
+ |   [%[2]s::b] |___/\__\__,_|\__|\_,_/__/       [-:-:-][%[1]s::]  |
+ |   [%[2]s::b]        _ __  __ _  __ _| |_ ___  [-:-:-][%[1]s::]  |
+ |   [%[2]s::b]       | '  \/ _  |/ _  |  _/ -_) [-:-:-][%[1]s::]  |
+ |   [%[2]s::b]       |_|_|_\__,_|\__,_|\__\___| [-:-:-][%[1]s::]  |
  |                                       |
- |   [#606060::]Press any key to continue...     [-:-:-][white::]   |
+ |   [%[3]s::]Press any key to continue...     [-:-:-][%[1]s::]   |
  \____________________________________/
-[-:-:-][white::]
+[-:-:-][%[1]s::]
 
-        [yellow::b]^__^[-:-:-]
-                [yellow::b](oo)[-:-:-][white::]\_______[-:-:-]
-[white::]                   (__)\       )\/\[-:-:-]
-[white::]                       ||----w |[-:-:-]
-[white::]                       ||     ||[-:-:-]
-`
+        [%[4]s::b]^__^[-:-:-]
+                [%[4]s::b](oo)[-:-:-][%[1]s::]\_______[-:-:-]
+[%[1]s::]                   (__)\       )\/\[-:-:-]
+[%[1]s::]                       ||----w |[-:-:-]
+[%[1]s::]                       ||     ||[-:-:-]
+`, w, logo, dim, hi)
 }

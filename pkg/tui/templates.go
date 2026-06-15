@@ -29,13 +29,11 @@ func newTemplatesView(app *App) *TemplatesView {
 		SetBorders(false).
 		SetSelectable(true, false).
 		SetFixed(1, 0).
-		SetSelectedStyle(tcell.StyleDefault.
-			Background(tcell.ColorNavy).
-			Foreground(tcell.ColorWhite))
+		SetSelectedStyle(skinSelectedStyle())
 	v.table.SetBorder(true)
 	v.table.SetTitle(" Templates ")
 	v.table.SetTitleAlign(tview.AlignCenter)
-	v.table.SetBackgroundColor(tcell.ColorBlack)
+	v.table.SetBackgroundColor(skinBodyBg())
 	v.table.SetInputCapture(v.onKey)
 
 	v.describe = newTemplateDescribeView(app)
@@ -91,7 +89,7 @@ func (v *TemplatesView) render() {
 
 	for i, h := range []string{"UUID", "TITLE", "KIND", "STATUS"} {
 		v.table.SetCell(0, i, tview.NewTableCell(h).
-			SetTextColor(tcell.ColorYellow).
+			SetTextColor(skinHeaderColor()).
 			SetAttributes(tcell.AttrBold).
 			SetSelectable(false).
 			SetExpansion(1))
@@ -115,8 +113,8 @@ func (v *TemplatesView) render() {
 		}
 		kind := templateKind(t)
 
-		v.table.SetCell(row, 0, tview.NewTableCell(uuid).SetTextColor(tcell.ColorGray))
-		v.table.SetCell(row, 1, tview.NewTableCell(friendlyName).SetTextColor(tcell.ColorWhite).SetExpansion(3))
+		v.table.SetCell(row, 0, tview.NewTableCell(uuid).SetTextColor(skinDimColor()))
+		v.table.SetCell(row, 1, tview.NewTableCell(friendlyName).SetTextColor(skinBodyFg()).SetExpansion(3))
 		v.table.SetCell(row, 2, tview.NewTableCell(kind).SetTextColor(templateKindColor(kind)).SetExpansion(1))
 		v.table.SetCell(row, 3, tview.NewTableCell(status).SetTextColor(statusColor).SetExpansion(1))
 	}

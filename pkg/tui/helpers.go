@@ -92,49 +92,21 @@ func formatMaintenanceStatus(s api.MaintenanceStatusType) string {
 	return prettyStatus(string(s))
 }
 
-func incidentStatusColor(s api.IncidentStatusType) tcell.Color {
-	switch s {
-	case api.IncidentStatusResolved:
-		return tcell.ColorGreen
-	case api.IncidentStatusInvestigation:
-		return tcell.ColorRed
-	case api.IncidentStatusMonitoring:
-		return tcell.ColorYellow
-	case api.IncidentStatusIdentified:
-		return tcell.ColorOrange
-	default:
-		return tcell.ColorWhite
-	}
-}
-
-func maintenanceStatusColor(s api.MaintenanceStatusType) tcell.Color {
-	switch s {
-	case api.MaintenanceStatusCompleted:
-		return tcell.ColorGreen
-	case api.MaintenanceStatusInProgress:
-		return tcell.ColorYellow
-	case api.MaintenanceStatusNotStarted:
-		return tcell.ColorGray
-	default:
-		return tcell.ColorWhite
-	}
-}
-
 func detailLabelCell(t string) *tview.TableCell {
 	return tview.NewTableCell(t + ":").
-		SetTextColor(tcell.ColorBlue).
+		SetTextColor(skin.App.Frame.Menu.KeyColor.Color()).
 		SetAlign(tview.AlignLeft)
 }
 
 func detailValueCell(t string) *tview.TableCell {
 	return tview.NewTableCell(t).
-		SetTextColor(tcell.ColorWhite).
+		SetTextColor(skin.App.Body.FgColor.Color()).
 		SetExpansion(1)
 }
 
 func detailSectionCell(t string) *tview.TableCell {
 	return tview.NewTableCell(t).
-		SetTextColor(tcell.ColorYellow).
+		SetTextColor(skin.App.Frame.Title.HighlightColor.Color()).
 		SetAttributes(tcell.AttrBold).
 		SetExpansion(2)
 }
@@ -142,21 +114,4 @@ func detailSectionCell(t string) *tview.TableCell {
 func colorTag(c tcell.Color) string {
 	r, g, b := c.RGB()
 	return fmt.Sprintf("#%02x%02x%02x", r, g, b)
-}
-
-func impactColor(s api.ImpactType) tcell.Color {
-	switch s {
-	case api.ImpactTypeOperational:
-		return tcell.ColorGreen
-	case api.ImpactTypeMajorOutage:
-		return tcell.ColorRed
-	case api.ImpactTypePartialOutage:
-		return tcell.ColorOrange
-	case api.ImpactTypeDegradedPerformance:
-		return tcell.ColorYellow
-	case api.ImpactTypeUnderMaintenance:
-		return tcell.ColorBlue
-	default:
-		return tcell.ColorWhite
-	}
 }
