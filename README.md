@@ -148,33 +148,6 @@ st4 login
 Each server keeps its own configuration directory under `~/.st4/`, so authentication
 and defaults never overlap between servers.
 
-### TUI skins
-
-The interactive dashboard (`st4 tui`) can be themed with YAML skin files in the
-[k9s skin format](https://k9scli.io/topics/skins/). Pick a skin with the `--skin`
-flag, the `ST4_SKIN` environment variable, or the persisted `skin` field in your
-config:
-
-```bash
-st4 tui --skin dracula          # built-in skin
-export ST4_SKIN=dracula         # or via environment
-```
-
-`dracula` ships built in. To add your own, drop a file in `~/.st4/skins/`:
-
-```bash
-mkdir -p ~/.st4/skins
-$EDITOR ~/.st4/skins/mytheme.yaml
-st4 tui --skin mytheme
-```
-
-A skin file may set as few or as many colors as you like — anything you omit
-keeps its default, so existing k9s skins work as-is. Each color is a tcell color
-name (e.g. `navy`) or a hex value (e.g. `"#bd93f9"`). See
-[`pkg/tui/skins/dracula.yaml`](pkg/tui/skins/dracula.yaml) for the full set of
-supported fields, including the statusmate-specific `status:` and `impact:`
-sections for incident/maintenance/component colors.
-
 ## Main commands
 
 ```bash

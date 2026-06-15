@@ -1,0 +1,97 @@
+# -----------------------------------------------------------------------------
+# axual skin, adapted from k9s.
+# -----------------------------------------------------------------------------
+
+# Styles...
+cyan: &cyan "#47B0AB"
+blue: &blue "#113851"
+red: &red "#D7595F"
+yellow: &yellow "#F2BF40"
+grey: &grey "#A99688"
+light: &light "#F1EFE4"
+
+# Skin...
+app:
+  body:
+    fgColor: *yellow
+    bgColor: *blue
+    logoColor: "orange"
+  prompt:
+    fgColor: *yellow
+    bgColor: *blue
+    suggestColor: "orange"
+  info:
+    fgColor: *yellow
+    sectionColor: *light
+  dialog:
+    fgColor: *yellow
+    bgColor: *blue
+    buttonFgColor: *yellow
+    buttonBgColor: *blue
+    buttonFocusFgColor: *grey
+    buttonFocusBgColor: *light
+    labelFgColor: *grey
+    fieldFgColor: *light
+  frame:
+    border:
+      fgColor: *yellow
+      focusColor: *light
+    menu:
+      fgColor: *yellow
+      keyColor: *yellow
+      numKeyColor: *light
+    crumbs:
+      fgColor: *light
+      bgColor: *cyan
+      activeColor: *red
+    status:
+      newColor: *yellow
+      modifyColor: *blue
+      addColor: *blue
+      errorColor: *red
+      highlightColor: *yellow
+      killColor: *red
+      completedColor: *grey
+    title:
+      fgColor: *yellow
+      bgColor: *blue
+      highlightColor: *cyan
+      counterColor: *light
+      filterColor: "slategray"
+  views:
+    table:
+      fgColor: *blue
+      bgColor: *blue
+      header:
+        fgColor: *light
+        bgColor: *blue
+        sorterColor: "orange"
+    yaml:
+      keyColor: *yellow
+      colonColor: *yellow
+      valueColor: *cyan
+    logs:
+      fgColor: *yellow
+      bgColor: *blue
+
+# Statusmate-specific semantic colors (not part of the k9s schema).
+status:
+  operational: *blue
+  degraded: *yellow
+  partial: *yellow
+  major: *red
+  maintenance: *cyan
+  resolved: *blue
+  monitoring: *yellow
+  identified: *yellow
+  investigation: *red
+  notStarted: *red
+  completed: *blue
+  inProgress: *yellow
+  unresolvedFg: *red
+impact:
+  operational: *blue
+  degraded: *yellow
+  partial: *yellow
+  major: *red
+  maintenance: *cyan

@@ -1,0 +1,106 @@
+# -----------------------------------------------------------------------------
+# one-light skin, adapted from k9s.
+# -----------------------------------------------------------------------------
+
+# Styles...
+foreground: &foreground "#383a42"
+background: &background "#fafafa"
+cyan: &cyan "#0184bc"
+green: &green "#50a14f"
+orange: &orange "#c18401"
+blue: &blue "#4078f2"
+purple: &purple "#a626a4"
+red: &red "#e45649"
+grey: &grey "#a0a1a7"
+white: &white "#ffffff"
+highlight: &highlight "#e5e5e6"
+
+# Skin...
+app:
+  body:
+    fgColor: *foreground
+    bgColor: *background
+    logoColor: *blue
+  prompt:
+    fgColor: *foreground
+    bgColor: *background
+    suggestColor: *orange
+  info:
+    fgColor: *grey
+    sectionColor: *blue
+  dialog:
+    fgColor: *foreground
+    bgColor: *background
+    buttonFgColor: *white
+    buttonBgColor: *blue
+    buttonFocusFgColor: *white
+    buttonFocusBgColor: *cyan
+    labelFgColor: *orange
+    fieldFgColor: *blue
+  frame:
+    border:
+      fgColor: *highlight
+      focusColor: *blue
+    menu:
+      fgColor: *grey
+      keyColor: *orange
+      numKeyColor: *orange
+    crumbs:
+      fgColor: *white
+      bgColor: *blue
+      activeColor: *orange
+    status:
+      newColor: *cyan
+      modifyColor: *blue
+      addColor: *grey
+      errorColor: *red
+      highlightColor: *orange
+      killColor: *purple
+      completedColor: *grey
+    title:
+      fgColor: *blue
+      bgColor: *background
+      highlightColor: *purple
+      counterColor: *foreground
+      filterColor: *blue
+  views:
+    table:
+      fgColor: *foreground
+      bgColor: *background
+      cursorFgColor: *white
+      cursorBgColor: *blue
+      header:
+        fgColor: *grey
+        bgColor: *background
+        sorterColor: *cyan
+    yaml:
+      keyColor: *red
+      colonColor: *grey
+      valueColor: *foreground
+    logs:
+      fgColor: *foreground
+      bgColor: *background
+
+# Statusmate-specific semantic colors (not part of the k9s schema).
+status:
+  operational: *green
+  degraded: *orange
+  partial: *orange
+  major: *red
+  maintenance: *cyan
+  resolved: *green
+  monitoring: *orange
+  identified: *orange
+  investigation: *red
+  notStarted: *purple
+  completed: *green
+  inProgress: *orange
+  unresolvedFg: *red
+  unresolvedBg: "#f7e1df"
+  unresolvedCursorBg: "#f1b8b3"
+impact:
+  operational: *green
+  degraded: *orange
+  partial: *orange
+  major: *red
+  maintenance: *cyan

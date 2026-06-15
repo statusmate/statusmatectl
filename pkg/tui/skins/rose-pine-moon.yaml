@@ -1,0 +1,92 @@
+# -----------------------------------------------------------------------------
+# rose-pine-moon skin, adapted from k9s.
+# -----------------------------------------------------------------------------
+
+# Styles...
+text: &text "#e0def4"
+base: &base "#232136"
+overlay: &overlay "#393552"
+muted: &muted "#6e6a86"
+rose: &rose "#ea9a97"
+pine: &pine "#3e8fb0"
+gold: &gold "#f6c177"
+iris: &iris "#c4a7e7"
+love: &love "#eb6f92"
+
+# Skin...
+app:
+  body:
+    fgColor: *text
+    bgColor: *base
+    logoColor: *iris
+  prompt:
+    fgColor: *text
+    bgColor: *base
+    suggestColor: *iris
+  info:
+    fgColor: *iris
+    sectionColor: *text
+  dialog:
+    fgColor: *text
+    bgColor: *base
+    buttonFgColor: *text
+    buttonBgColor: *iris
+    buttonFocusFgColor: *gold
+    buttonFocusBgColor: *iris
+    labelFgColor: *gold
+    fieldFgColor: *text
+  frame:
+    border:
+      fgColor: *overlay
+      focusColor: *overlay
+    menu:
+      fgColor: *text
+      keyColor: *iris
+      numKeyColor: *iris
+    crumbs:
+      fgColor: *text
+      bgColor: *overlay
+      activeColor: *overlay
+    status:
+      newColor: *rose
+      modifyColor: *iris
+      addColor: *pine
+      errorColor: *love
+      killColor: *muted
+      completedColor: *muted
+    title:
+      fgColor: *text
+      bgColor: *overlay
+      highlightColor: *gold
+      counterColor: *iris
+      filterColor: *iris
+  views:
+    table:
+      fgColor: *text
+      bgColor: *base
+      header:
+        fgColor: *text
+        bgColor: *base
+        sorterColor: *rose
+    yaml:
+      keyColor: *iris
+      colonColor: *iris
+      valueColor: *text
+    logs:
+      fgColor: *text
+      bgColor: *base
+
+# Statusmate-specific semantic colors (not part of the k9s schema).
+status:
+  operational: *pine
+  major: *love
+  maintenance: *rose
+  resolved: *pine
+  investigation: *love
+  notStarted: *muted
+  completed: *pine
+  unresolvedFg: *love
+impact:
+  operational: *pine
+  major: *love
+  maintenance: *rose

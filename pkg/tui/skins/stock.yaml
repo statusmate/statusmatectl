@@ -1,0 +1,90 @@
+# -----------------------------------------------------------------------------
+# stock skin, adapted from k9s.
+# -----------------------------------------------------------------------------
+
+# Skin...
+app:
+  body:
+    fgColor: "dodgerblue"
+    bgColor: "black"
+    logoColor: "orange"
+  prompt:
+    fgColor: "cadetblue"
+    bgColor: "black"
+    suggestColor: "dodgerblue"
+  info:
+    fgColor: "orange"
+    sectionColor: "white"
+  dialog:
+    fgColor: "dodgerblue"
+    bgColor: "black"
+    buttonFgColor: "black"
+    buttonBgColor: "dodgerblue"
+    buttonFocusFgColor: "white"
+    buttonFocusBgColor: "fuchsia"
+    labelFgColor: "fuchsia"
+    fieldFgColor: "dodgerblue"
+  frame:
+    border:
+      fgColor: "dodgerblue"
+      focusColor: "aqua"
+    menu:
+      fgColor: "white"
+      keyColor: "dodgerblue"
+      numKeyColor: "fuchsia"
+    crumbs:
+      fgColor: "black"
+      bgColor: "steelblue"
+      activeColor: "orange"
+    status:
+      newColor: "lightskyblue"
+      modifyColor: "greenyellow"
+      addColor: "white"
+      errorColor: "orangered"
+      highlightColor: "aqua"
+      killColor: "mediumpurple"
+      completedColor: "gray"
+    title:
+      fgColor: "aqua"
+      highlightColor: "fuchsia"
+      counterColor: "papayawhip"
+      filterColor: "steelblue"
+  views:
+    table:
+      fgColor: "blue"
+      bgColor: "black"
+      cursorFgColor: "black"
+      cursorBgColor: "aqua"
+      header:
+        fgColor: "white"
+        bgColor: "black"
+        sorterColor: "orange"
+    yaml:
+      keyColor: "steelblue"
+      colonColor: "white"
+      valueColor: "papayawhip"
+    logs:
+      fgColor: "white"
+      bgColor: "black"
+
+# Statusmate-specific semantic colors (not part of the k9s schema).
+status:
+  operational: "white"
+  degraded: "aqua"
+  partial: "aqua"
+  major: "orangered"
+  maintenance: "lightskyblue"
+  resolved: "white"
+  monitoring: "aqua"
+  identified: "aqua"
+  investigation: "orangered"
+  notStarted: "mediumpurple"
+  completed: "white"
+  inProgress: "aqua"
+  unresolvedFg: "orangered"
+impact:
+  operational: "white"
+  degraded: "aqua"
+  partial: "aqua"
+  major: "orangered"
+  maintenance: "lightskyblue"
