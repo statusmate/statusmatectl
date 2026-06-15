@@ -23,6 +23,7 @@ const (
 	viewPubPageDescribe = "pubPageDescribe"
 	viewServerDescribe  = "serverDescribe"
 	viewSubDescribe     = "subDescribe"
+	viewUpdateDescribe  = "updateDescribe"
 	viewSkins           = "skins"
 )
 

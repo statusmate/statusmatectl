@@ -66,8 +66,10 @@ func pageDisplayName(name string) string {
 		return "Subscribers"
 	case viewRequestLogs:
 		return "Logs"
-	case "incDetail":
+	case "incDetail", viewIncDescribe:
 		return "Incident"
+	case viewUpdateDescribe:
+		return "Update"
 	case "compDetail":
 		return "Component"
 	case "maintDetail":

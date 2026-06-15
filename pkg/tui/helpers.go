@@ -115,3 +115,32 @@ func colorTag(c tcell.Color) string {
 	r, g, b := c.RGB()
 	return fmt.Sprintf("#%02x%02x%02x", r, g, b)
 }
+
+// componentName resolves an AffectedComponent ID to its name via compMap,
+// falling back to the numeric ID when the component can't be resolved.
+func componentName(id int, compMap map[int]api.Component) string {
+	if comp, ok := compMap[id]; ok && comp.Name != "" {
+		return comp.Name
+	}
+	return fmt.Sprintf("#%d", id)
+}
+
+// writeAffectedComponents appends a titled, colored COMPONENT/IMPACT table for
+// the given affected components to sb. It renders nothing when comps is empty.
+func writeAffectedComponents(sb *strings.Builder, title string, comps []api.AffectedComponent, compMap map[int]api.Component) {
+	if len(comps) == 0 {
+		return
+	}
+	const nameW = 32
+	sb.WriteString("\n")
+	fmt.Fprintf(sb, "[yellow::b]%s: [-::-]\n", title)
+	fmt.Fprintf(sb, "[#808080::]%-*s  %s[-::]\n", nameW, "COMPONENT", "IMPACT")
+	fmt.Fprintf(sb, "[#808080::]%s  %s[-::]\n", strings.Repeat("─", nameW), strings.Repeat("─", 20))
+	for _, ac := range comps {
+		color := colorTag(impactColor(ac.Impact))
+		fmt.Fprintf(sb, "[white::]%-*s[-::]  [%s::]%s[-::]\n",
+			nameW, tview.Escape(componentName(ac.Component, compMap)),
+			color, string(ac.Impact),
+		)
+	}
+}
