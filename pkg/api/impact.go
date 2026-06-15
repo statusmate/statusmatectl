@@ -45,6 +45,21 @@ type ComponentImpact struct {
 	Impact    ImpactType
 }
 
+// ImpactSeverity ranks an impact so the worst one can be picked when a component
+// appears in multiple updates. operational/under_maintenance are the baseline.
+func ImpactSeverity(i ImpactType) int {
+	switch i {
+	case ImpactTypeDegradedPerformance:
+		return 1
+	case ImpactTypePartialOutage:
+		return 2
+	case ImpactTypeMajorOutage:
+		return 3
+	default:
+		return 0
+	}
+}
+
 func ParseImpact(s string) (ImpactType, error) {
 	impact, ok := impactMap[strings.ToLower(s)]
 	if !ok {

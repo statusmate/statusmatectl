@@ -23,7 +23,7 @@ func newMaintenanceDescribeView(app *App) *MaintenanceDescribeView {
 		SetScrollable(true).
 		SetWrap(false)
 
-	d.text.SetBackgroundColor(tcell.ColorBlack)
+	d.text.SetBackgroundColor(skinBodyBg())
 	d.text.SetInputCapture(func(ev *tcell.EventKey) *tcell.EventKey {
 		if ev.Key() == tcell.KeyEscape {
 			app.popPage()
@@ -37,7 +37,7 @@ func newMaintenanceDescribeView(app *App) *MaintenanceDescribeView {
 	d.flex.SetBorder(true)
 	d.flex.SetTitle(" Maintenance Describe ")
 	d.flex.SetTitleAlign(tview.AlignCenter)
-	d.flex.SetBackgroundColor(tcell.ColorBlack)
+	d.flex.SetBackgroundColor(skinBodyBg())
 
 	app.pages.AddPage(viewMaintDescribe, d.flex, true, false)
 	return d

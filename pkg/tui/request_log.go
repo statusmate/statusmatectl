@@ -62,14 +62,12 @@ func newRequestLogView(app *App) *RequestLogView {
 		SetBorders(false).
 		SetSelectable(true, false).
 		SetFixed(1, 0).
-		SetSelectedStyle(tcell.StyleDefault.
-			Background(tcell.ColorNavy).
-			Foreground(tcell.ColorWhite))
+		SetSelectedStyle(skinSelectedStyle())
 	v.table.SetBorder(true)
 	v.table.SetTitle(" HTTP Logs ")
 	v.table.SetTitleAlign(tview.AlignCenter)
 	v.table.SetInputCapture(v.onKey)
-	v.table.SetBackgroundColor(tcell.ColorBlack)
+	v.table.SetBackgroundColor(skinBodyBg())
 
 	v.detail = tview.NewTextView()
 	v.detail.SetBorder(true)
@@ -78,7 +76,7 @@ func newRequestLogView(app *App) *RequestLogView {
 	v.detail.SetDynamicColors(true)
 	v.detail.SetScrollable(true)
 	v.detail.SetWrap(false)
-	v.detail.SetBackgroundColor(tcell.ColorBlack)
+	v.detail.SetBackgroundColor(skinBodyBg())
 	v.detail.SetInputCapture(func(ev *tcell.EventKey) *tcell.EventKey {
 		if ev.Key() == tcell.KeyEscape {
 			app.popPage()
@@ -261,7 +259,6 @@ func (v *RequestLogView) clearFilter() {
 	v.render()
 }
 
-
 func (v *RequestLogView) render() {
 	lower := strings.ToLower(v.filterText)
 
@@ -300,7 +297,7 @@ func (v *RequestLogView) render() {
 
 	for i, h := range []string{"TIME", "METHOD", "URL", "STATUS"} {
 		v.table.SetCell(0, i, tview.NewTableCell(h).
-			SetTextColor(tcell.ColorYellow).
+			SetTextColor(skinHeaderColor()).
 			SetAttributes(tcell.AttrBold).
 			SetSelectable(false).
 			SetExpansion(1))
@@ -314,9 +311,9 @@ func (v *RequestLogView) render() {
 		}
 		statusColor := httpStatusColor(e.status)
 
-		v.table.SetCell(row, 0, tview.NewTableCell(timeStr).SetTextColor(tcell.ColorGray))
+		v.table.SetCell(row, 0, tview.NewTableCell(timeStr).SetTextColor(skinDimColor()))
 		v.table.SetCell(row, 1, tview.NewTableCell(e.method).SetTextColor(httpMethodColor(e.method)))
-		v.table.SetCell(row, 2, tview.NewTableCell(e.url).SetTextColor(tcell.ColorWhite).SetExpansion(5))
+		v.table.SetCell(row, 2, tview.NewTableCell(e.url).SetTextColor(skinBodyFg()).SetExpansion(5))
 		v.table.SetCell(row, 3, tview.NewTableCell(e.status).SetTextColor(statusColor))
 	}
 

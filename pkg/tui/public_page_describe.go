@@ -24,7 +24,7 @@ func newPublicPageDescribeView(app *App) *PublicPageDescribeView {
 	d.detail.SetBorder(true)
 	d.detail.SetTitle(" Page Detail ")
 	d.detail.SetTitleAlign(tview.AlignCenter)
-	d.detail.SetBackgroundColor(tcell.ColorBlack)
+	d.detail.SetBackgroundColor(skinBodyBg())
 	d.detail.SetInputCapture(func(ev *tcell.EventKey) *tcell.EventKey {
 		switch ev.Key() {
 		case tcell.KeyEscape:

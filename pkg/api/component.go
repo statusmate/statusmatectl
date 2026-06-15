@@ -56,6 +56,22 @@ func (c *Client) GetPaginatedComponents(payload PaginatedRequest) (*Paginated[Co
 	return &components, nil
 }
 
+// ComponentMap returns all components of a status page keyed by their numeric ID,
+// for resolving AffectedComponent IDs (e.g. to component names) without per-ID requests.
+func (c *Client) ComponentMap(statusPageID int) (map[int]Component, error) {
+	result, err := c.GetPaginatedComponents(NewAllPaginatedRequest(PaginatedRequestFilter{"status_page": statusPageID}))
+	if err != nil {
+		return nil, err
+	}
+	m := make(map[int]Component, len(result.Results))
+	for _, comp := range result.Results {
+		if comp.ID != nil {
+			m[*comp.ID] = comp
+		}
+	}
+	return m, nil
+}
+
 func (c *Client) CreateComponent(component *Component) (*Component, error) {
 	resp, err := c.Post("/api/component/", component)
 	if err != nil {

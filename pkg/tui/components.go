@@ -28,14 +28,12 @@ func newComponentsView(app *App) *ComponentsView {
 		SetBorders(false).
 		SetSelectable(true, false).
 		SetFixed(1, 0).
-		SetSelectedStyle(tcell.StyleDefault.
-			Background(tcell.ColorNavy).
-			Foreground(tcell.ColorWhite))
+		SetSelectedStyle(skinSelectedStyle())
 	v.table.SetBorder(true)
 	v.table.SetTitle(" Components ")
 	v.table.SetTitleAlign(tview.AlignCenter)
 	v.table.SetInputCapture(v.onKey)
-	v.table.SetBackgroundColor(tcell.ColorBlack)
+	v.table.SetBackgroundColor(skinBodyBg())
 
 	v.describe = newComponentDescribeView(app)
 	v.log = newComponentLogView(app)
@@ -90,7 +88,7 @@ func (v *ComponentsView) render() {
 
 	for i, h := range []string{"NAME", "IMPACT", "ENABLED", "UPTIME", "UPDATED"} {
 		v.table.SetCell(0, i, tview.NewTableCell(h).
-			SetTextColor(tcell.ColorYellow).
+			SetTextColor(skinHeaderColor()).
 			SetAttributes(tcell.AttrBold).
 			SetSelectable(false).
 			SetExpansion(1))
@@ -106,11 +104,11 @@ func (v *ComponentsView) render() {
 		if uptime == "" {
 			uptime = "-"
 		}
-		v.table.SetCell(row, 0, tview.NewTableCell(comp.Name).SetTextColor(tcell.ColorWhite).SetExpansion(3))
+		v.table.SetCell(row, 0, tview.NewTableCell(comp.Name).SetTextColor(skinBodyFg()).SetExpansion(3))
 		v.table.SetCell(row, 1, tview.NewTableCell(string(comp.Impact)).SetTextColor(impactColor(comp.Impact)).SetExpansion(2))
-		v.table.SetCell(row, 2, tview.NewTableCell(enabled).SetTextColor(tcell.ColorGray))
-		v.table.SetCell(row, 3, tview.NewTableCell(uptime).SetTextColor(tcell.ColorGray).SetExpansion(1))
-		v.table.SetCell(row, 4, tview.NewTableCell(formatAge(comp.UpdatedAt)).SetTextColor(tcell.ColorGray))
+		v.table.SetCell(row, 2, tview.NewTableCell(enabled).SetTextColor(skinDimColor()))
+		v.table.SetCell(row, 3, tview.NewTableCell(uptime).SetTextColor(skinDimColor()).SetExpansion(1))
+		v.table.SetCell(row, 4, tview.NewTableCell(formatAge(comp.UpdatedAt)).SetTextColor(skinDimColor()))
 	}
 
 	if len(v.displayed) > 0 {

@@ -1,0 +1,100 @@
+# -----------------------------------------------------------------------------
+# everforest-light skin, adapted from k9s.
+# -----------------------------------------------------------------------------
+
+# Styles...
+green: &green "#35a77c"
+orange: &orange "#f57d26"
+blue: &blue "#3a94c5"
+pink: &pink "#df69ba"
+red: &red "#f85552"
+yellow: &yellow "#dfa000"
+text: &text "#5c6a72"
+base: &base "#f2efdf"
+overlay: &overlay "#fffbef"
+muted: &muted "#edeada"
+
+# Skin...
+app:
+  body:
+    fgColor: *text
+    bgColor: *base
+    logoColor: *green
+  prompt:
+    fgColor: *text
+    bgColor: *base
+    suggestColor: *green
+  info:
+    fgColor: *green
+    sectionColor: *text
+  dialog:
+    fgColor: *text
+    bgColor: *base
+    buttonFgColor: *text
+    buttonBgColor: *green
+    buttonFocusFgColor: *yellow
+    buttonFocusBgColor: *green
+    labelFgColor: *yellow
+    fieldFgColor: *text
+  frame:
+    border:
+      fgColor: *overlay
+      focusColor: *overlay
+    menu:
+      fgColor: *text
+      keyColor: *green
+      numKeyColor: *green
+    crumbs:
+      fgColor: *text
+      bgColor: *overlay
+      activeColor: *overlay
+    status:
+      newColor: *green
+      modifyColor: *red
+      addColor: *blue
+      errorColor: *pink
+      killColor: *muted
+      completedColor: *muted
+    title:
+      fgColor: *text
+      bgColor: *overlay
+      highlightColor: *yellow
+      counterColor: *green
+      filterColor: *green
+  views:
+    table:
+      fgColor: *text
+      bgColor: *base
+      header:
+        fgColor: *text
+        bgColor: *base
+        sorterColor: *red
+    yaml:
+      keyColor: *green
+      colonColor: *green
+      valueColor: *text
+    logs:
+      fgColor: *text
+      bgColor: *base
+
+# Statusmate-specific semantic colors (not part of the k9s schema).
+status:
+  operational: *green
+  degraded: *yellow
+  partial: *orange
+  major: *red
+  maintenance: *blue
+  resolved: *green
+  monitoring: *yellow
+  identified: *orange
+  investigation: *red
+  notStarted: *muted
+  completed: *green
+  inProgress: *yellow
+  unresolvedFg: *red
+impact:
+  operational: *green
+  degraded: *yellow
+  partial: *orange
+  major: *red
+  maintenance: *blue

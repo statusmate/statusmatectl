@@ -1,0 +1,85 @@
+# -----------------------------------------------------------------------------
+# vercel skin, adapted from k9s.
+# -----------------------------------------------------------------------------
+
+# Styles...
+foreground: &foreground "#ffffff"
+background: &background "#000000"
+current_line: &current_line "#1a1a1a"
+selection: &selection "#e63946"
+comment: &comment "#555555"
+cyan: &cyan "#00bcd4"
+green: &green "#2ecc71"
+orange: &orange "#f4a261"
+blue: &blue "#0070f3"
+magenta: &magenta "#9d0191"
+red: &red "#e63946"
+
+# Skin...
+app:
+  body:
+    fgColor: *foreground
+    bgColor: *background
+    logoColor: *selection
+  prompt:
+    fgColor: *foreground
+    bgColor: *background
+    suggestColor: *selection
+  info:
+    fgColor: *selection
+    sectionColor: *foreground
+  dialog:
+    fgColor: *foreground
+    bgColor: *background
+    buttonFgColor: *foreground
+    buttonBgColor: *selection
+    buttonFocusFgColor: *background
+    buttonFocusBgColor: *selection
+    labelFgColor: *orange
+    fieldFgColor: *foreground
+  frame:
+    border:
+      fgColor: *selection
+      focusColor: *current_line
+    menu:
+      fgColor: *foreground
+      keyColor: *selection
+      numKeyColor: *selection
+    crumbs:
+      fgColor: *foreground
+      bgColor: *comment
+      activeColor: *selection
+    status:
+      newColor: *cyan
+      modifyColor: *blue
+      addColor: *green
+      errorColor: *selection
+      highlightColor: *orange
+  views:
+    table:
+      cursorFgColor: *background
+      cursorBgColor: *selection
+
+# Statusmate-specific semantic colors (not part of the k9s schema).
+status:
+  operational: *green
+  degraded: *orange
+  partial: *orange
+  major: *selection
+  maintenance: *cyan
+  resolved: *green
+  monitoring: *orange
+  identified: *orange
+  investigation: *selection
+  notStarted: *comment
+  completed: *green
+  inProgress: *orange
+  unresolvedFg: *selection
+  unresolvedBg: "#22090a"
+  unresolvedCursorBg: "#5c171c"
+impact:
+  operational: *green
+  degraded: *orange
+  partial: *orange
+  major: *selection
+  maintenance: *cyan

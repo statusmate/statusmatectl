@@ -61,13 +61,13 @@ func (p *PageSwitcher) render() {
 		pg := p.pages[i]
 
 		keyCell := tview.NewTableCell(fmt.Sprintf("<%d>", i)).
-			SetTextColor(tcell.ColorFuchsia)
+			SetTextColor(skinMenuNumKey())
 
 		nameCell := tview.NewTableCell(" " + pg.Name).SetExpansion(1)
 		if p.app.statusPage != nil && p.app.statusPage.ID == pg.ID {
-			nameCell.SetTextColor(tcell.ColorYellow).SetAttributes(tcell.AttrBold)
+			nameCell.SetTextColor(skinActiveColor()).SetAttributes(tcell.AttrBold)
 		} else {
-			nameCell.SetTextColor(tcell.ColorGray)
+			nameCell.SetTextColor(skinMenuFg())
 		}
 
 		p.SetCell(i, 0, keyCell)

@@ -27,19 +27,17 @@ func newMaintenanceView(app *App) *MaintenanceView {
 		SetBorders(false).
 		SetSelectable(true, false).
 		SetFixed(1, 0).
-		SetSelectedStyle(tcell.StyleDefault.
-			Background(tcell.ColorNavy).
-			Foreground(tcell.ColorWhite))
+		SetSelectedStyle(skinSelectedStyle())
 	v.table.SetBorder(true)
 	v.table.SetTitle(" Maintenances ")
-	v.table.SetBackgroundColor(tcell.ColorBlack)
+	v.table.SetBackgroundColor(skinBodyBg())
 	v.table.SetTitleAlign(tview.AlignCenter)
 	v.table.SetInputCapture(v.onKey)
 
 	v.table.SetDrawFunc(func(_ tcell.Screen, _, _, width, height int) (int, int, int, int) {
 		// uuid(6) + status(20) + start(20) + end(20) + separators(5) = 70
 		const fixedCols = 70
-		titleMax := max(width - fixedCols, 10)
+		titleMax := max(width-fixedCols, 10)
 
 		for row := 1; row < v.table.GetRowCount(); row++ {
 			if cell := v.table.GetCell(row, 1); cell != nil {
@@ -120,7 +118,7 @@ func (v *MaintenanceView) render() {
 
 	for i, h := range []string{"UUID", "TITLE", "STATUS", "START", "END"} {
 		v.table.SetCell(0, i, tview.NewTableCell(h).
-			SetTextColor(tcell.ColorYellow).
+			SetTextColor(skinHeaderColor()).
 			SetAttributes(tcell.AttrBold).
 			SetSelectable(false).
 			SetExpansion(1))
@@ -132,13 +130,13 @@ func (v *MaintenanceView) render() {
 		if m.UUID != nil {
 			uuid = shortUUID(*m.UUID)
 		}
-		v.table.SetCell(row, 0, tview.NewTableCell(uuid).SetTextColor(tcell.ColorGray))
-		v.table.SetCell(row, 1, tview.NewTableCell(m.Title).SetTextColor(tcell.ColorWhite))
+		v.table.SetCell(row, 0, tview.NewTableCell(uuid).SetTextColor(skinDimColor()))
+		v.table.SetCell(row, 1, tview.NewTableCell(m.Title).SetTextColor(skinBodyFg()))
 		v.table.SetCell(row, 2,
 			tview.NewTableCell(formatMaintenanceStatus(m.Status)).
 				SetTextColor(maintenanceStatusColor(m.Status)))
-		v.table.SetCell(row, 3, tview.NewTableCell(formatTimePtr(m.StartAt)).SetTextColor(tcell.ColorGray))
-		v.table.SetCell(row, 4, tview.NewTableCell(formatTimePtr(m.EndAt)).SetTextColor(tcell.ColorGray))
+		v.table.SetCell(row, 3, tview.NewTableCell(formatTimePtr(m.StartAt)).SetTextColor(skinDimColor()))
+		v.table.SetCell(row, 4, tview.NewTableCell(formatTimePtr(m.EndAt)).SetTextColor(skinDimColor()))
 	}
 
 	if len(v.displayed) > 0 {

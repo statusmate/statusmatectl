@@ -7,7 +7,10 @@ import (
 	"github.com/spf13/cobra"
 )
 
-const envServer = "ST4_SERVER"
+const (
+	envServer = "ST4_SERVER"
+	envSkin   = "ST4_SKIN"
+)
 
 var RootCmd = &cobra.Command{
 	Use:          "st4",
@@ -31,6 +34,7 @@ func init() {
 	RootCmd.PersistentFlags().String("server", defaultServer, "Server api url (env: ST4_SERVER)")
 	RootCmd.PersistentFlags().BoolP("verbose", "v", false, "Show detailed information")
 	RootCmd.PersistentFlags().BoolP("pick", "P", false, "Interactively select status page")
+	RootCmd.PersistentFlags().String("skin", os.Getenv(envSkin), "TUI skin name (~/.st4/skins/<name>.yaml or built-in, env: ST4_SKIN)")
 }
 
 func checkForRootUser() {

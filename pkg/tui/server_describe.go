@@ -20,7 +20,7 @@ func newServerDescribeView(app *App) *ServerDescribeView {
 	d.detail.SetBorder(true)
 	d.detail.SetTitle(" Server AuthRC ")
 	d.detail.SetTitleAlign(tview.AlignCenter)
-	d.detail.SetBackgroundColor(tcell.ColorBlack)
+	d.detail.SetBackgroundColor(skinBodyBg())
 	d.detail.SetInputCapture(func(ev *tcell.EventKey) *tcell.EventKey {
 		if ev.Key() == tcell.KeyEscape {
 			app.popPage()
@@ -75,7 +75,7 @@ func (d *ServerDescribeView) renderRecentPages(row *int, recent []string) {
 
 	*row++ // blank separator row
 	header := tview.NewTableCell("RECENT PAGES").
-		SetTextColor(tcell.ColorYellow).
+		SetTextColor(skinHeaderColor()).
 		SetAttributes(tcell.AttrBold).
 		SetSelectable(false)
 	d.detail.SetCell(*row, 0, header)

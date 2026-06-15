@@ -92,49 +92,21 @@ func formatMaintenanceStatus(s api.MaintenanceStatusType) string {
 	return prettyStatus(string(s))
 }
 
-func incidentStatusColor(s api.IncidentStatusType) tcell.Color {
-	switch s {
-	case api.IncidentStatusResolved:
-		return tcell.ColorGreen
-	case api.IncidentStatusInvestigation:
-		return tcell.ColorRed
-	case api.IncidentStatusMonitoring:
-		return tcell.ColorYellow
-	case api.IncidentStatusIdentified:
-		return tcell.ColorOrange
-	default:
-		return tcell.ColorWhite
-	}
-}
-
-func maintenanceStatusColor(s api.MaintenanceStatusType) tcell.Color {
-	switch s {
-	case api.MaintenanceStatusCompleted:
-		return tcell.ColorGreen
-	case api.MaintenanceStatusInProgress:
-		return tcell.ColorYellow
-	case api.MaintenanceStatusNotStarted:
-		return tcell.ColorGray
-	default:
-		return tcell.ColorWhite
-	}
-}
-
 func detailLabelCell(t string) *tview.TableCell {
 	return tview.NewTableCell(t + ":").
-		SetTextColor(tcell.ColorBlue).
+		SetTextColor(skin.App.Frame.Menu.KeyColor.Color()).
 		SetAlign(tview.AlignLeft)
 }
 
 func detailValueCell(t string) *tview.TableCell {
 	return tview.NewTableCell(t).
-		SetTextColor(tcell.ColorWhite).
+		SetTextColor(skin.App.Body.FgColor.Color()).
 		SetExpansion(1)
 }
 
 func detailSectionCell(t string) *tview.TableCell {
 	return tview.NewTableCell(t).
-		SetTextColor(tcell.ColorYellow).
+		SetTextColor(skin.App.Frame.Title.HighlightColor.Color()).
 		SetAttributes(tcell.AttrBold).
 		SetExpansion(2)
 }
@@ -144,19 +116,31 @@ func colorTag(c tcell.Color) string {
 	return fmt.Sprintf("#%02x%02x%02x", r, g, b)
 }
 
-func impactColor(s api.ImpactType) tcell.Color {
-	switch s {
-	case api.ImpactTypeOperational:
-		return tcell.ColorGreen
-	case api.ImpactTypeMajorOutage:
-		return tcell.ColorRed
-	case api.ImpactTypePartialOutage:
-		return tcell.ColorOrange
-	case api.ImpactTypeDegradedPerformance:
-		return tcell.ColorYellow
-	case api.ImpactTypeUnderMaintenance:
-		return tcell.ColorBlue
-	default:
-		return tcell.ColorWhite
+// componentName resolves an AffectedComponent ID to its name via compMap,
+// falling back to the numeric ID when the component can't be resolved.
+func componentName(id int, compMap map[int]api.Component) string {
+	if comp, ok := compMap[id]; ok && comp.Name != "" {
+		return comp.Name
+	}
+	return fmt.Sprintf("#%d", id)
+}
+
+// writeAffectedComponents appends a titled, colored COMPONENT/IMPACT table for
+// the given affected components to sb. It renders nothing when comps is empty.
+func writeAffectedComponents(sb *strings.Builder, title string, comps []api.AffectedComponent, compMap map[int]api.Component) {
+	if len(comps) == 0 {
+		return
+	}
+	const nameW = 32
+	sb.WriteString("\n")
+	fmt.Fprintf(sb, "[yellow::b]%s: [-::-]\n", title)
+	fmt.Fprintf(sb, "[#808080::]%-*s  %s[-::]\n", nameW, "COMPONENT", "IMPACT")
+	fmt.Fprintf(sb, "[#808080::]%s  %s[-::]\n", strings.Repeat("─", nameW), strings.Repeat("─", 20))
+	for _, ac := range comps {
+		color := colorTag(impactColor(ac.Impact))
+		fmt.Fprintf(sb, "[white::]%-*s[-::]  [%s::]%s[-::]\n",
+			nameW, tview.Escape(componentName(ac.Component, compMap)),
+			color, string(ac.Impact),
+		)
 	}
 }

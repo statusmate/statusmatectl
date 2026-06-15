@@ -24,7 +24,7 @@ func newComponentDescribeView(app *App) *ComponentDescribeView {
 		SetWrap(false).
 		SetWordWrap(true)
 
-	d.text.SetBackgroundColor(tcell.ColorBlack)
+	d.text.SetBackgroundColor(skinBodyBg())
 	d.text.SetInputCapture(func(ev *tcell.EventKey) *tcell.EventKey {
 		if ev.Key() == tcell.KeyEscape {
 			app.popPage()
@@ -38,7 +38,7 @@ func newComponentDescribeView(app *App) *ComponentDescribeView {
 	d.flex.SetBorder(true)
 	d.flex.SetTitle(" Component Describe ")
 	d.flex.SetTitleAlign(tview.AlignCenter)
-	d.flex.SetBackgroundColor(tcell.ColorBlack)
+	d.flex.SetBackgroundColor(skinBodyBg())
 
 	app.pages.AddPage(viewCompDescribe, d.flex, true, false)
 	return d

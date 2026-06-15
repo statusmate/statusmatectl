@@ -3,12 +3,11 @@ package tui
 import (
 	"strings"
 
-	"github.com/derailed/tcell/v2"
 	"github.com/derailed/tview"
 )
 
 const (
-	clusterInfoWidth  = 36
+	clusterInfoWidth = 36
 )
 
 // ServerInfo is the left panel of the header showing server/user/page.
@@ -66,13 +65,13 @@ func (s *ServerInfo) render() {
 }
 
 func (s *ServerInfo) labelCell(t string) *tview.TableCell {
-	return tview.NewTableCell(t+":").
+	return tview.NewTableCell(t + ":").
 		SetAlign(tview.AlignLeft).
-		SetTextColor(tcell.ColorYellow)
+		SetTextColor(skinInfoLabel())
 }
 
 func (s *ServerInfo) valueCell(t string) *tview.TableCell {
 	return tview.NewTableCell(t).
 		SetExpansion(1).
-		SetTextColor(tcell.ColorAqua)
+		SetTextColor(skinInfoValue())
 }

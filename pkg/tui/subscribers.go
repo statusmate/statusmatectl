@@ -29,14 +29,12 @@ func newSubscribersView(app *App) *SubscribersView {
 		SetBorders(false).
 		SetSelectable(true, false).
 		SetFixed(1, 0).
-		SetSelectedStyle(tcell.StyleDefault.
-			Background(tcell.ColorNavy).
-			Foreground(tcell.ColorWhite))
+		SetSelectedStyle(skinSelectedStyle())
 
 	v.table.SetBorder(true)
 	v.table.SetTitle(" Subscribers ")
 	v.table.SetTitleAlign(tview.AlignCenter)
-	v.table.SetBackgroundColor(tcell.ColorBlack)
+	v.table.SetBackgroundColor(skinBodyBg())
 	v.table.SetInputCapture(v.onKey)
 
 	v.deleteModal = tview.NewModal().
@@ -115,7 +113,7 @@ func (v *SubscribersView) render() {
 
 	for i, h := range []string{"UUID", "EMAIL", "BY EMAIL", "BY WEBHOOK", "VERIFIED", "CREATED"} {
 		v.table.SetCell(0, i, tview.NewTableCell(h).
-			SetTextColor(tcell.ColorYellow).
+			SetTextColor(skinHeaderColor()).
 			SetAttributes(tcell.AttrBold).
 			SetSelectable(false).
 			SetExpansion(1))
@@ -123,12 +121,12 @@ func (v *SubscribersView) render() {
 
 	for i, s := range v.displayed {
 		row := i + 1
-		v.table.SetCell(row, 0, tview.NewTableCell(shortUUID(nullOrDash(s.UUID))).SetTextColor(tcell.ColorGray))
-		v.table.SetCell(row, 1, tview.NewTableCell(s.Email).SetTextColor(tcell.ColorWhite).SetExpansion(3))
-		v.table.SetCell(row, 2, tview.NewTableCell(yesNo(s.SubscribeByEmail)).SetTextColor(tcell.ColorGray))
-		v.table.SetCell(row, 3, tview.NewTableCell(yesNo(s.SubscribeByWebhook)).SetTextColor(tcell.ColorGray))
+		v.table.SetCell(row, 0, tview.NewTableCell(shortUUID(nullOrDash(s.UUID))).SetTextColor(skinDimColor()))
+		v.table.SetCell(row, 1, tview.NewTableCell(s.Email).SetTextColor(skinBodyFg()).SetExpansion(3))
+		v.table.SetCell(row, 2, tview.NewTableCell(yesNo(s.SubscribeByEmail)).SetTextColor(skinDimColor()))
+		v.table.SetCell(row, 3, tview.NewTableCell(yesNo(s.SubscribeByWebhook)).SetTextColor(skinDimColor()))
 		v.table.SetCell(row, 4, tview.NewTableCell(yesNo(s.Confirmed)).SetTextColor(verifiedColor(s.Confirmed)))
-		v.table.SetCell(row, 5, tview.NewTableCell(formatTimePtr(s.CreatedAt)).SetTextColor(tcell.ColorGray))
+		v.table.SetCell(row, 5, tview.NewTableCell(formatTimePtr(s.CreatedAt)).SetTextColor(skinDimColor()))
 	}
 
 	if len(v.displayed) > 0 {

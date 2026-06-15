@@ -32,19 +32,19 @@ func (b *BreadcrumbsView) StackTop(_ string) {
 func (b *BreadcrumbsView) render() {
 	stack := b.app.pages.Peek()
 
+	fg := skin.App.Frame.Crumbs.FgColor.tag()
+	active := skin.App.Frame.Crumbs.ActiveColor.tag()
+	history := skin.App.Frame.Crumbs.BgColor.tag()
+
 	var parts []string
 	for i, name := range stack {
 		label := pageDisplayName(name)
 
+		bg := history
 		if i == len(stack)-1 {
-			parts = append(parts,
-				"[black:yellow:b] <"+label+"> [-:-:-]",
-			)
-		} else {
-			parts = append(parts,
-				"[black:navy:b] <"+label+"> [-:-:-]",
-			)
+			bg = active
 		}
+		parts = append(parts, "["+fg+":"+bg+":b] <"+label+"> [-:-:-]")
 	}
 
 	b.SetText(strings.Join(parts, " "))
@@ -66,8 +66,10 @@ func pageDisplayName(name string) string {
 		return "Subscribers"
 	case viewRequestLogs:
 		return "Logs"
-	case "incDetail":
+	case "incDetail", viewIncDescribe:
 		return "Incident"
+	case viewUpdateDescribe:
+		return "Update"
 	case "compDetail":
 		return "Component"
 	case "maintDetail":

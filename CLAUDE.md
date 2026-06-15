@@ -32,6 +32,13 @@ This is a CLI tool (`st4`) for managing Statusmate status pages. It is built wit
 - **`pkg/printer/`** — Output formatting. `PrintTableConfig` controls table vs. JSON output. Each entity type has its own print file. The `detail-incident.go` file handles `key=value` summary output (designed to be parsed with `awk -F=`).
 - **`pkg/format/`** — Custom INI-like marshal/unmarshal for interactive editing. Struct fields are tagged with `` `format:"field_name"` `` and map to `[field_name]` sections. Used to serialize structs to a temp file for editor-based editing.
 - **`pkg/editor/`** — Opens `$EDITOR` (default: `vim`) with a temp file and returns the edited content.
+- **`pkg/tui/`** — Interactive dashboard built on `derailed/tview`+`derailed/tcell` (the k9s forks). `app.go` wires the views together. Colors come from `skin.go`.
+
+### TUI skins
+
+`pkg/tui/skin.go` defines the `Styles` struct (k9s skin schema under `app:`, plus project-specific `status:`/`impact:` sections) and a process-wide `skin` global. `defaultStyles()` reproduces the original hardcoded colors; `parseStyles` overlays a user's YAML onto a copy of the defaults (so partial files and stock k9s skins work). `resolveSkin(name)` loads `~/.st4/skins/<name>.yaml`, then an embedded skin from `pkg/tui/skins/*.yaml`, then defaults. The skin is loaded and applied (`(*Styles).apply()` sets the global `tview.Styles` Theme) in `App.loadSkin`, before any view is built. Views read colors via the `skin*` accessor helpers in `skin.go` (e.g. `skinHeaderColor`, `skinSelectedStyle`, `incidentStatusColor`) rather than hardcoded constants. Selection: `--skin` flag / `ST4_SKIN` env / `AuthRC.Skin`, resolved by `resolveSkin` in `cmd/tui.go`. The bundled skins under `pkg/tui/skins/` are adapted from k9s (top-level key renamed `k9s:`→`app:`, plus the `status:`/`impact:` sections added).
+
+Inside the TUI, the `:skins` command (`SkinsView` in `pkg/tui/skins_view.go`) opens a theme picker: a list from `availableSkins()` (embedded built-ins + `~/.st4/skins`) on the left and a live preview on the right. The preview renders from an explicitly-resolved `*Styles` (never the global `skin`) because tview primitives snapshot their colors at construction. Pressing Enter persists `AuthRC.Skin` and re-skins the running session via `App.applySkin`→`rebuild`, which reconstructs all views under the new skin (a bare re-render cannot recolor existing primitives).
 
 ### Auth flow
 
